@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethical Hacker C-S - Cybersecurity Learning Platform</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #app-wrapper {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      color: #e2e8f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+      border-bottom: 2px solid #0ea5e9;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.2);
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-top: 0.3rem;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: rgba(30, 41, 59, 0.7);
+      border-radius: 12px;
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      padding: 1.5rem;
+      overflow-y: auto;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .content-area {
+      flex: 1;
+      background: rgba(30, 41, 59, 0.5);
+      border-radius: 12px;
+      border: 1px solid rgba(14, 165, 233, 0.15);
+      padding: 2rem;
+      overflow-y: auto;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar h2 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: #0ea5e9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-button {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.7rem;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 8px;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .nav-button:hover {
+      background: rgba(14, 165, 233, 0.25);
+      border-color: rgba(14, 165, 233, 0.6);
+      transform: translateX(5px);
+    }
+
+    .nav-button.active {
+      background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+      border-color: #0ea5e9;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .module-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(6, 182, 212, 0.05));
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .module-card:hover {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(6, 182, 212, 0.1));
+      border-color: #0ea5e9;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(14, 165, 233, 0.2);
+    }
+
+    .module-card:hover::before {
+      left: 100%;
+    }
+
+    .module-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.7rem;
+      color: #0ea5e9;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .module-card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #0ea5e9;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .topic-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(6, 182, 212, 0.05));
+      border-left: 4px solid #0ea5e9;
+      border-radius: 8px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .topic-box h4 {
+      color: #06b6d4;
+      margin-bottom: 0.7rem;
+      font-size: 1.1rem;
+    }
+
+    .topic-box p {
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .code-block {
+      background: #0f172a;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+      font-size: 0.85rem;
+    }
+
+    .code-block code {
+      color: #0ea5e9;
+    }
+
+    .key-points {
+      background: rgba(6, 182, 212, 0.05);
+      border-radius: 8px;
+      padding: 1.2rem;
+      margin: 1.5rem 0;
+    }
+
+    .key-points h5 {
+      color: #0ea5e9;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+    }
+
+    .key-points ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .key-points li {
+      color: #cbd5e1;
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .key-points li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #0ea5e9;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(14, 165, 233, 0.15);
+      color: #0ea5e9;
+      padding: 0.8rem 1.8rem;
+      border: 1px solid rgba(14, 165, 233, 0.5);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-right: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(14, 165, 233, 0.25);
+    }
+
+    .progress-bar {
+      background: rgba(14, 165, 233, 0.1);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #0ea5e9, #06b6d4);
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .enrollment-form {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(6, 182, 212, 0.05));
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #0ea5e9;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 6px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      background: rgba(15, 23, 42, 0.95);
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.2);
+    }
+
+    .learner-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .learner-item {
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .learner-info h4 {
+      color: #0ea5e9;
+      font-size: 0.95rem;
+    }
+
+    .learner-info p {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+    }
+
+    .learner-progress {
+      text-align: right;
+    }
+
+    .learner-progress .percent {
+      color: #06b6d4;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .delete-btn {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #f87171;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      margin-left: 0.5rem;
+    }
+
+    .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.4);
+    }
+
+    .footer {
+      background: rgba(15, 23, 42, 0.8);
+      border-top: 1px solid rgba(14, 165, 233, 0.2);
+      padding: 1.5rem;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    .footer a {
+      color: #0ea5e9;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: #06b6d4;
+    }
+
+    .info-section {
+      background: rgba(6, 182, 212, 0.05);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .info-section h5 {
+      color: #0ea5e9;
+      margin-bottom: 0.8rem;
+    }
+
+    .scrollbar {
+      scrollbar-color: rgba(14, 165, 233, 0.3) transparent;
+      scrollbar-width: thin;
+    }
+
+    .scrollbar::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(14, 165, 233, 0.3);
+      border-radius: 4px;
+    }
+
+    .scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(14, 165, 233, 0.5);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .content-area > * {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.2);
+      color: #06b6d4;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body>
+  <div id="app-wrapper" class="scrollbar">
+   <header class="header">
+    <h1 id="site-title">⚔️ Ethical Hacker C-S</h1>
+    <p id="tagline">Master Cybersecurity &amp; Ethical Hacking Fundamentals</p>
+   </header>
+   <div class="main-container">
+    <aside class="sidebar scrollbar">
+     <h2><i data-lucide="menu" style="width: 18px; height: 18px;"></i> Navigation</h2><button class="nav-button active" data-section="home"> <i data-lucide="home" style="width: 16px; height: 16px;"></i> Home </button> <button class="nav-button" data-section="modules"> <i data-lucide="book" style="width: 16px; height: 16px;"></i> Learning Modules </button> <button class="nav-button" data-section="enrollment"> <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i> Enroll Learner </button> <button class="nav-button" data-section="learners"> <i data-lucide="users" style="width: 16px; height: 16px;"></i> Learner Progress </button> <button class="nav-button" data-section="resources"> <i data-lucide="download" style="width: 16px; height: 16px;"></i> Resources </button>
+     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(14, 165, 233, 0.2);">
+      <h2 style="margin-bottom: 1rem;"><i data-lucide="info" style="width: 18px; height: 18px;"></i> Quick Stats</h2>
+      <div id="quick-stats" style="font-size: 0.9rem;">
+       <p style="margin-bottom: 0.5rem;"><span style="color: #0ea5e9;">Total Learners:</span> <span id="total-learners">0</span></p>
+       <p><span style="color: #0ea5e9;">Modules:</span> <span id="total-modules">6</span></p>
+      </div>
+     </div>
+    </aside>
+    <main class="content-area scrollbar"><!-- HOME SECTION -->
+     <section id="home-section" class="section">
+      <div style="text-align: center; margin-bottom: 2rem;">
+       <h2 class="section-title" style="justify-content: center;"><i data-lucide="shield" style="width: 32px; height: 32px;"></i> Welcome to Ethical Hacker C-S</h2>
+       <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.6;">Your comprehensive platform for learning ethical hacking, cybersecurity fundamentals, and defensive security practices.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+       <div class="info-section">
+        <h5><i data-lucide="zap" style="width: 18px; height: 18px; margin-right: 0.5rem;"></i> Practical Learning</h5>
+        <p style="font-size: 0.9rem; color: #cbd5e1;">Hands-on exercises and real-world scenarios</p>
+       </div>
+       <div class="info-section">
+        <h5><i data-lucide="award" style="width: 18px; height: 18px; margin-right: 0.5rem;"></i> Certification Ready</h5>
+        <p style="font-size: 0.9rem; color: #cbd5e1;">Prepare for industry certifications</p>
+       </div>
+       <div class="info-section">
+        <h5><i data-lucide="trending-up" style="width: 18px; height: 18px; margin-right: 0.5rem;"></i> Progress Tracking</h5>
+        <p style="font-size: 0.9rem; color: #cbd5e1;">Monitor your learning journey</p>
+       </div>
+      </div>
+      <div class="topic-box">
+       <h4>🎯 What You'll Learn</h4>
+       <div class="key-points">
+        <ul>
+         <li>Networking fundamentals and protocol analysis</li>
+         <li>Vulnerability assessment and penetration testing</li>
+         <li>Web application security and OWASP Top 10</li>
+         <li>Cryptography and encryption techniques</li>
+         <li>Social engineering and security awareness</li>
+         <li>Legal and ethical frameworks in security</li>
+        </ul>
+       </div>
+      </div>
+      <div class="topic-box">
+       <h4>📋 Course Structure</h4>
+       <p style="margin-bottom: 1rem;">This platform is organized into 6 comprehensive modules, each building upon the previous one. Start with the fundamentals and progress to advanced topics. Each module includes detailed explanations, practical examples, and key points to remember.</p><button class="btn-primary" onclick="document.querySelector('[data-section=\" modules\]).click()> <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i> Start Learning </button>
+      </div>
+     </section><!-- MODULES SECTION -->
+     <section id="modules-section" class="section hidden">
+      <h2 class="section-title"><i data-lucide="book-open" style="width: 28px; height: 28px;"></i> Learning Modules</h2>
+      <div id="modules-container"></div>
+     </section><!-- ENROLLMENT SECTION -->
+     <section id="enrollment-section" class="section hidden">
+      <h2 class="section-title"><i data-lucide="user-check" style="width: 28px; height: 28px;"></i> Enroll New Learner</h2>
+      <div class="enrollment-form">
+       <h3 style="color: #0ea5e9; margin-bottom: 1.5rem;">Add Student to Platform</h3>
+       <form id="enrollment-form" onsubmit="handleEnrollment(event)">
+        <div class="form-group"><label for="learner-name">Full Name *</label> <input type="text" id="learner-name" placeholder="Enter learner's full name" required>
+        </div>
+        <div class="form-group"><label for="learner-email">Email Address *</label> <input type="email" id="learner-email" placeholder="Enter email address" required>
+        </div><button type="submit" class="btn-primary" style="width: 100%;"> <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i> Enroll Learner </button>
+       </form>
+       <div id="enrollment-message" style="margin-top: 1rem; padding: 1rem; border-radius: 8px; display: none;"></div>
+      </div>
+     </section><!-- LEARNERS SECTION -->
+     <section id="learners-section" class="section hidden">
+      <h2 class="section-title"><i data-lucide="bar-chart-3" style="width: 28px; height: 28px;"></i> Learner Progress Dashboard</h2>
+      <div id="learners-container" class="learner-list"></div>
+      <div id="no-learners" style="text-align: center; padding: 2rem; color: #94a3b8;">
+       <p>No learners enrolled yet. <button class="btn-secondary" onclick="document.querySelector('[data-section=\" enrollment\]).click()>Enroll First Learner</button></p>
+      </div>
+     </section><!-- RESOURCES SECTION -->
+     <section id="resources-section" class="section hidden">
+      <h2 class="section-title"><i data-lucide="download" style="width: 28px; height: 28px;"></i> Learning Resources</h2>
+      <div class="topic-box">
+       <h4>📚 Essential Tools &amp; Resources</h4>
+       <div class="key-points">
+        <h5>Security Testing Tools:</h5>
+        <ul>
+         <li><strong>Nmap:</strong> Network mapping and port scanning tool</li>
+         <li><strong>Wireshark:</strong> Network protocol analyzer for packet inspection</li>
+         <li><strong>Metasploit:</strong> Penetration testing framework and exploit database</li>
+         <li><strong>Burp Suite:</strong> Web application security testing platform</li>
+         <li><strong>John the Ripper:</strong> Password cracking and hash analysis tool</li>
+        </ul>
+       </div>
+      </div>
+      <div class="topic-box">
+       <h4>🔐 Security Certifications to Pursue</h4>
+       <div class="key-points">
+        <ul>
+         <li><strong>CEH (Certified Ethical Hacker):</strong> Industry-recognized certification by EC-Council</li>
+         <li><strong>CompTIA Security+:</strong> Foundational security certification</li>
+         <li><strong>OSCP (Offensive Security Certified Professional):</strong> Advanced hands-on certification</li>
+         <li><strong>CISSP (Certified Information Systems Security Professional):</strong> Enterprise security certification</li>
+         <li><strong>GCIH (GIAC Certified Incident Handler):</strong> Incident response certification</li>
+        </ul>
+       </div>
+      </div>
+      <div class="topic-box">
+       <h4>📖 Recommended Learning Resources</h4>
+       <div class="key-points">
+        <ul>
+         <li><strong>OWASP Top 10:</strong> Guide to most critical web application vulnerabilities</li>
+         <li><strong>MITRE ATT&amp;CK:</strong> Framework of adversary techniques and tactics</li>
+         <li><strong>CVE Database:</strong> Common Vulnerabilities and Exposures repository</li>
+         <li><strong>HackerRank &amp; TryHackMe:</strong> Interactive cybersecurity challenge platforms</li>
+         <li><strong>Security Blogs:</strong> Krebs on Security, Dark Reading, Security Affairs</li>
+        </ul>
+       </div>
+      </div>
+      <div class="topic-box">
+       <h4>⚖️ Legal &amp; Ethical Framework</h4>
+       <p style="margin-bottom: 1rem; color: #cbd5e1;">Always remember: Ethical hacking is only legal when authorized. Always obtain written permission before testing any systems. Follow the laws and regulations in your jurisdiction.</p>
+       <div class="key-points">
+        <ul>
+         <li>Obtain explicit written authorization before any security testing</li>
+         <li>Define scope and rules of engagement clearly</li>
+         <li>Report all findings responsibly and confidentially</li>
+         <li>Respect privacy and data protection laws (GDPR, CCPA, etc.)</li>
+         <li>Never exceed authorized scope or access</li>
+        </ul>
+       </div>
+      </div>
+     </section>
+    </main>
+   </div>
+   <footer class="footer">
+    <p>© 2024 Ethical Hacker C-S | Created by <strong id="footer-creator">Manan Gohel</strong> | Contact: <strong id="footer-phone">+91 9925161543</strong></p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">Learn ethically. Hack responsibly. Secure the digital world.</p>
+   </footer>
+  </div>
+  <script>
+    // Module Content Database
+    const modules = [
+      {
+        id: 1,
+        title: "Networking Fundamentals",
+        icon: "network",
+        description: "Understanding network basics, protocols, and communication",
+        content: `
+          <div class="topic-box">
+            <h4>Network Basics & OSI Model</h4>
+            <p>The OSI (Open Systems Interconnection) model has 7 layers that define how data is transmitted across networks:</p>
+            <div class="key-points">
+              <h5>OSI Layers:</h5>
+              <ul>
+                <li><strong>Layer 7 - Application:</strong> User applications, HTTP, FTP, DNS</li>
+                <li><strong>Layer 6 - Presentation:</strong> Data encryption, compression, translation</li>
+                <li><strong>Layer 5 - Session:</strong> Session management, authentication</li>
+                <li><strong>Layer 4 - Transport:</strong> TCP, UDP, reliable data delivery</li>
+                <li><strong>Layer 3 - Network:</strong> IP routing, logical addressing</li>
+                <li><strong>Layer 2 - Data Link:</strong> MAC addresses, physical addressing</li>
+                <li><strong>Layer 1 - Physical:</strong> Cables, signals, hardware</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>TCP/IP Protocol Suite</h4>
+            <p>The most important protocols in network communication:</p>
+            <div class="code-block">
+<code>TCP/IP Layer Model:
+├── Application Layer (HTTP, HTTPS, FTP, SSH, DNS, SMTP)
+├── Transport Layer (TCP, UDP)
+├── Internet Layer (IP, ICMP)
+└── Link Layer (Ethernet, PPP)</code>
+            </div>
+            <div class="key-points">
+              <ul>
+                <li><strong>TCP (Transmission Control Protocol):</strong> Connection-oriented, reliable delivery</li>
+                <li><strong>UDP (User Datagram Protocol):</strong> Connectionless, faster but unreliable</li>
+                <li><strong>ICMP:</strong> Used for ping and traceroute commands</li>
+                <li><strong>DNS (Domain Name System):</strong> Translates domain names to IP addresses</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>IP Addressing & Subnetting</h4>
+            <p>Understanding IP addresses and network segmentation is crucial for security assessments:</p>
+            <div class="code-block">
+<code>IPv4 Address Classes:
+Class A: 1.0.0.0 - 126.255.255.255 (Large networks)
+Class B: 128.0.0.0 - 191.255.255.255 (Medium networks)
+Class C: 192.0.0.0 - 223.255.255.255 (Small networks)
+Class D: 224.0.0.0 - 239.255.255.255 (Multicast)
+Class E: 240.0.0.0 - 255.255.255.255 (Reserved)</code>
+            </div>
+          </div>
+
+          <div class="key-points">
+            <h5>Key Concepts to Remember:</h5>
+            <ul>
+              <li>Every device on a network needs a unique IP address</li>
+              <li>Subnetting allows division of networks into smaller segments</li>
+              <li>Understanding routing is essential for network mapping</li>
+              <li>Network segmentation improves security posture</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        title: "Reconnaissance & Information Gathering",
+        icon: "search",
+        description: "Passive and active information gathering techniques",
+        content: `
+          <div class="topic-box">
+            <h4>Passive Information Gathering</h4>
+            <p>Gathering information without directly accessing target systems. This is completely legal and the first step in any security assessment.</p>
+            <div class="key-points">
+              <h5>Passive Reconnaissance Techniques:</h5>
+              <ul>
+                <li><strong>WHOIS Lookup:</strong> Obtain domain registration information</li>
+                <li><strong>DNS Enumeration:</strong> Discover DNS records and subdomains</li>
+                <li><strong>Search Engine Footprinting:</strong> Use Google dorks to find information</li>
+                <li><strong>Social Media Analysis:</strong> Gather employee information</li>
+                <li><strong>Public Records:</strong> LinkedIn, GitHub, public databases</li>
+                <li><strong>Website Analysis:</strong> Inspect page source, metadata</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Active Information Gathering</h4>
+            <p>Direct interaction with target systems. <strong>Only perform with written authorization.</strong></p>
+            <div class="code-block">
+<code>Common Active Scanning Commands:
+nmap -sV target.com          # Service version detection
+nmap -A target.com            # Aggressive scan (OS, services, scripts)
+nmap -p- target.com           # Scan all ports
+dig @nameserver target.com    # DNS queries
+host target.com               # DNS resolution</code>
+            </div>
+            <div class="key-points">
+              <ul>
+                <li><strong>Port Scanning:</strong> Identify open ports and services</li>
+                <li><strong>Service Enumeration:</strong> Determine software versions</li>
+                <li><strong>Web Server Analysis:</strong> Identify web technologies</li>
+                <li><strong>Vulnerability Scanning:</strong> Find potential weaknesses</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Common Reconnaissance Tools</h4>
+            <div class="key-points">
+              <ul>
+                <li><strong>Nmap:</strong> The industry standard for port scanning</li>
+                <li><strong>Shodan:</strong> Search engine for internet-connected devices</li>
+                <li><strong>Maltego:</strong> Data gathering and visualization platform</li>
+                <li><strong>Recon-ng:</strong> Open-source reconnaissance framework</li>
+                <li><strong>theHarvester:</strong> Email and subdomain harvesting tool</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        title: "Vulnerability Assessment",
+        icon: "alert-circle",
+        description: "Identifying and analyzing security weaknesses",
+        content: `
+          <div class="topic-box">
+            <h4>Understanding Vulnerabilities</h4>
+            <p>A vulnerability is a weakness in a system that can be exploited to compromise security. The vulnerability lifecycle includes discovery, assessment, and remediation.</p>
+            <div class="code-block">
+<code>Vulnerability Classification:
+├── Critical: Immediate risk, exploit available, high impact
+├── High: Significant risk, easier to exploit, major impact
+├── Medium: Moderate risk, less likely exploitation
+└── Low: Minimal risk, difficult exploitation</code>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Common Vulnerability Types</h4>
+            <div class="key-points">
+              <h5>Software Vulnerabilities:</h5>
+              <ul>
+                <li><strong>Buffer Overflow:</strong> Writing data beyond memory boundaries</li>
+                <li><strong>SQL Injection:</strong> Malicious SQL commands in input fields</li>
+                <li><strong>Cross-Site Scripting (XSS):</strong> Injecting scripts into web pages</li>
+                <li><strong>Unpatched Software:</strong> Known vulnerabilities in outdated versions</li>
+                <li><strong>Weak Authentication:</strong> Poor password policies and controls</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Vulnerability Assessment Process</h4>
+            <div class="code-block">
+<code>1. Scoping: Define what will be tested
+2. Reconnaissance: Gather information
+3. Scanning: Automated vulnerability scanning
+4. Analysis: Manual verification of findings
+5. Reporting: Document all vulnerabilities
+6. Remediation: Fix identified issues
+7. Verification: Confirm fixes are effective</code>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Common Vulnerability Databases</h4>
+            <div class="key-points">
+              <ul>
+                <li><strong>CVE (Common Vulnerabilities and Exposures):</strong> Official vulnerability database</li>
+                <li><strong>NVD (National Vulnerability Database):</strong> NIST's vulnerability repository</li>
+                <li><strong>CVSS (Common Vulnerability Scoring System):</strong> Standardized severity scoring</li>
+                <li><strong>SecurityFocus:</strong> Vulnerability information and exploit database</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        title: "Web Application Security",
+        icon: "globe",
+        description: "Securing web applications and understanding OWASP Top 10",
+        content: `
+          <div class="topic-box">
+            <h4>OWASP Top 10 Web Application Risks</h4>
+            <p>The Open Web Application Security Project (OWASP) publishes the most critical security risks for web applications:</p>
+            <div class="code-block">
+<code>OWASP Top 10 (2021):
+1. Broken Access Control
+2. Cryptographic Failures
+3. Injection Attacks (SQL, OS, LDAP)
+4. Insecure Design
+5. Security Misconfiguration
+6. Vulnerable and Outdated Components
+7. Identification and Authentication Failures
+8. Software and Data Integrity Failures
+9. Logging and Monitoring Failures
+10. Server-Side Request Forgery (SSRF)</code>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>SQL Injection Prevention</h4>
+            <p>SQL Injection is one of the most dangerous web vulnerabilities. It allows attackers to manipulate database queries.</p>
+            <div class="key-points">
+              <h5>Vulnerable Code Example:</h5>
+              <ul>
+                <li><strong>Bad:</strong> query = "SELECT * FROM users WHERE id = " + user_input</li>
+                <li><strong>Good:</strong> Use parameterized queries with prepared statements</li>
+              </ul>
+            </div>
+            <div class="key-points">
+              <h5>Prevention Techniques:</h5>
+              <ul>
+                <li>Use parameterized queries/prepared statements</li>
+                <li>Validate and sanitize all user inputs</li>
+                <li>Use principle of least privilege for database accounts</li>
+                <li>Implement Web Application Firewalls (WAF)</li>
+                <li>Regular security testing and code review</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Authentication & Authorization</h4>
+            <div class="key-points">
+              <h5>Strong Authentication Practices:</h5>
+              <ul>
+                <li><strong>Multi-Factor Authentication (MFA):</strong> Requires multiple verification methods</li>
+                <li><strong>Strong Password Policies:</strong> Minimum length, complexity requirements</li>
+                <li><strong>Password Hashing:</strong> Use bcrypt, Argon2, or PBKDF2 (never store plaintext)</li>
+                <li><strong>Session Management:</strong> Secure session tokens and expiration</li>
+                <li><strong>OAuth 2.0 & OpenID Connect:</strong> Modern authentication standards</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>HTTPS & Encryption</h4>
+            <div class="key-points">
+              <ul>
+                <li><strong>SSL/TLS Certificates:</strong> Encrypt data in transit</li>
+                <li><strong>HSTS (HTTP Strict Transport Security):</strong> Force HTTPS connections</li>
+                <li><strong>Certificate Pinning:</strong> Prevent man-in-the-middle attacks</li>
+                <li><strong>Perfect Forward Secrecy:</strong> Secure key negotiation</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        title: "Cryptography & Encryption",
+        icon: "lock",
+        description: "Encryption techniques and cryptographic security",
+        content: `
+          <div class="topic-box">
+            <h4>Cryptography Fundamentals</h4>
+            <p>Cryptography is the science of encoding information to protect confidentiality, integrity, and authenticity.</p>
+            <div class="code-block">
+<code>Three Main Goals of Cryptography:
+1. Confidentiality: Only authorized parties can read the data
+2. Integrity: Data hasn't been modified or tampered with
+3. Authentication: Verify the identity of the sender</code>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Symmetric vs. Asymmetric Encryption</h4>
+            <div class="key-points">
+              <h5>Symmetric Encryption (Shared Key):</h5>
+              <ul>
+                <li><strong>AES (Advanced Encryption Standard):</strong> Industry standard, 128/192/256-bit keys</li>
+                <li><strong>DES & 3DES:</strong> Older algorithms, no longer recommended</li>
+                <li><strong>ChaCha20:</strong> Modern stream cipher</li>
+                <li><strong>Key Distribution Challenge:</strong> Both parties must securely exchange keys</li>
+              </ul>
+            </div>
+            <div class="key-points">
+              <h5>Asymmetric Encryption (Public Key):</h5>
+              <ul>
+                <li><strong>RSA:</strong> Most common public-key algorithm (2048/4096-bit keys)</li>
+                <li><strong>ECC (Elliptic Curve Cryptography):</strong> Smaller keys, same security level</li>
+                <li><strong>Public Key Distribution:</strong> Public key freely shared, private key kept secret</li>
+                <li><strong>Hybrid Systems:</strong> Combine symmetric and asymmetric for efficiency</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Hashing & Digital Signatures</h4>
+            <div class="key-points">
+              <h5>Cryptographic Hash Functions:</h5>
+              <ul>
+                <li><strong>MD5:</strong> Broken algorithm, no longer secure (do not use)</li>
+                <li><strong>SHA-1:</strong> Weak, deprecated for cryptographic use</li>
+                <li><strong>SHA-2 (SHA-256):</strong> Current industry standard</li>
+                <li><strong>SHA-3:</strong> Latest secure hashing algorithm</li>
+                <li><strong>Use Cases:</strong> Passwords, file integrity, signatures</li>
+              </ul>
+            </div>
+            <div class="key-points">
+              <h5>Digital Signatures:</h5>
+              <ul>
+                <li>Verify authenticity and non-repudiation</li>
+                <li>Sign with private key, verify with public key</li>
+                <li>Ensures sender identity and message integrity</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Encryption Best Practices</h4>
+            <div class="key-points">
+              <ul>
+                <li>Never implement your own cryptography algorithms</li>
+                <li>Use well-tested, established libraries and frameworks</li>
+                <li>Keep cryptographic keys secure and rotated regularly</li>
+                <li>Use strong key sizes appropriate for the security level needed</li>
+                <li>Implement proper key management and storage practices</li>
+                <li>Always use authenticated encryption (AES-GCM) when possible</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        title: "Social Engineering & Security Awareness",
+        icon: "users",
+        description: "Understanding human-based security threats",
+        content: `
+          <div class="topic-box">
+            <h4>Social Engineering Tactics</h4>
+            <p>Social engineering exploits human psychology rather than technical vulnerabilities. It's often the weakest link in security.</p>
+            <div class="key-points">
+              <h5>Common Social Engineering Attacks:</h5>
+              <ul>
+                <li><strong>Phishing:</strong> Fraudulent emails/messages to steal credentials</li>
+                <li><strong>Spear Phishing:</strong> Targeted phishing against specific individuals</li>
+                <li><strong>Whaling:</strong> Phishing attacks against executives/high-value targets</li>
+                <li><strong>Pretexting:</strong> Creating false scenarios to gain trust and information</li>
+                <li><strong>Baiting:</strong> Offering something enticing (USB drives) to gain access</li>
+                <li><strong>Tailgating/Piggybacking:</strong> Following authorized users through secure doors</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Red Flags & Detection</h4>
+            <div class="key-points">
+              <h5>Warning Signs of Social Engineering:</h5>
+              <ul>
+                <li>Requests from unknown or suspicious senders</li>
+                <li>Urgent demands for passwords or sensitive information</li>
+                <li>Poor grammar or spelling in communications</li>
+                <li>Generic greetings ("Dear Customer") instead of personalization</li>
+                <li>Suspicious links or attachments</li>
+                <li>Requests to bypass normal procedures</li>
+                <li>Too good to be true offers or threats</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Building Security Awareness Culture</h4>
+            <div class="code-block">
+<code>Security Awareness Program Components:
+├── Employee Training: Regular security education
+├── Phishing Simulations: Test employee vigilance
+├── Policy Enforcement: Clear security guidelines
+├── Incident Reporting: Easy way to report suspicious activity
+├── Leadership Support: Executive commitment to security
+└── Continuous Updates: Stay current with threats</code>
+            </div>
+          </div>
+
+          <div class="topic-box">
+            <h4>Defense Strategies</h4>
+            <div class="key-points">
+              <h5>Organizational Defenses:</h5>
+              <ul>
+                <li><strong>Security Training:</strong> Educate employees on threats and best practices</li>
+                <li><strong>Email Security:</strong> Implement spam filters and email authentication (SPF, DKIM, DMARC)</li>
+                <li><strong>MFA Implementation:</strong> Requires multiple factors even if password is compromised</li>
+                <li><strong>Zero Trust Model:</strong> Never trust, always verify</li>
+                <li><strong>Incident Response Plan:</strong> Quick response procedures for security incidents</li>
+              </ul>
+            </div>
+            <div class="key-points">
+              <h5>Individual Defenses:</h5>
+              <ul>
+                <li>Verify sender identity before responding to requests</li>
+                <li>Don't click links in unsolicited emails</li>
+                <li>Use strong, unique passwords for each account</li>
+                <li>Enable two-factor authentication everywhere possible</li>
+                <li>Keep systems and software updated</li>
+                <li>Report suspicious activity immediately</li>
+              </ul>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // Global state
+    let currentSection = 'home';
+    let learnerData = [];
+
+    // Initialize Element SDK
+    const defaultConfig = {
+      site_title: "⚔️ Ethical Hacker C-S",
+      tagline: "Master Cybersecurity & Ethical Hacking Fundamentals",
+      creator_name: "Manan Gohel",
+      creator_phone: "+91 9925161543"
+    };
+
+    let config = { ...defaultConfig };
+
+    async function initializeElementSdk() {
+      if (!window.elementSdk) return;
+
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = newConfig;
+          document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+          document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+          document.getElementById('footer-creator').textContent = config.creator_name || defaultConfig.creator_name;
+          document.getElementById('footer-phone').textContent = config.creator_phone || defaultConfig.creator_phone;
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['site_title', cfg.site_title || defaultConfig.site_title],
+          ['tagline', cfg.tagline || defaultConfig.tagline],
+          ['creator_name', cfg.creator_name || defaultConfig.creator_name],
+          ['creator_phone', cfg.creator_phone || defaultConfig.creator_phone]
+        ])
+      });
+    }
+
+    // Initialize Data SDK
+    async function initializeDataSdk() {
+      const dataHandler = {
+        onDataChanged(data) {
+          learnerData = data;
+          updateLearnersUI();
+          updateQuickStats();
+        }
+      };
+
+      const result = await window.dataSdk.init(dataHandler);
+      if (!result.isOk) {
+        console.error('Data SDK initialization failed');
+      }
+    }
+
+    // Enrollment form handler
+    async function handleEnrollment(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('learner-name').value.trim();
+      const email = document.getElementById('learner-email').value.trim();
+      const messageDiv = document.getElementById('enrollment-message');
+
+      if (!name || !email) {
+        showMessage(messageDiv, 'Please fill in all fields', 'error');
+        return;
+      }
+
+      if (learnerData.length >= 999) {
+        showMessage(messageDiv, 'Maximum learner limit (999) reached', 'error');
+        return;
+      }
+
+      const enrollmentData = {
+        name: name,
+        email: email,
+        progress: 0,
+        completed_modules: '',
+        enrollment_date: new Date().toISOString()
+      };
+
+      const result = await window.dataSdk.create(enrollmentData);
+      
+      if (result.isOk) {
+        showMessage(messageDiv, `✓ ${name} enrolled successfully!`, 'success');
+        document.getElementById('enrollment-form').reset();
+        setTimeout(() => messageDiv.style.display = 'none', 3000);
+      } else {
+        showMessage(messageDiv, 'Enrollment failed. Please try again.', 'error');
+      }
+    }
+
+    function showMessage(element, message, type) {
+      element.textContent = message;
+      element.style.display = 'block';
+      element.style.background = type === 'success' 
+        ? 'rgba(6, 182, 212, 0.2)' 
+        : 'rgba(239, 68, 68, 0.2)';
+      element.style.color = type === 'success' ? '#06b6d4' : '#f87171';
+      element.style.borderLeft = type === 'success' ? '4px solid #06b6d4' : '4px solid #f87171';
+    }
+
+    function updateLearnersUI() {
+      const container = document.getElementById('learners-container');
+      const noLearners = document.getElementById('no-learners');
+
+      if (learnerData.length === 0) {
+        container.innerHTML = '';
+        noLearners.style.display = 'block';
+        return;
+      }
+
+      noLearners.style.display = 'none';
+      
+      // Update existing items or create new ones
+      const existingMap = new Map([...container.children].map(el => [el.dataset.learnerId, el]));
+
+      learnerData.forEach(learner => {
+        if (existingMap.has(learner.__backendId)) {
+          // Update existing element
+          const item = existingMap.get(learner.__backendId);
+          updateLearnerElement(item, learner);
+          existingMap.delete(learner.__backendId);
+        } else {
+          // Create new element
+          const item = createLearnerElement(learner);
+          container.appendChild(item);
+        }
+      });
+
+      // Remove deleted items
+      existingMap.forEach(el => el.remove());
+    }
+
+    function createLearnerElement(learner) {
+      const item = document.createElement('div');
+      item.className = 'learner-item';
+      item.dataset.learnerId = learner.__backendId;
+      
+      const enrollDate = new Date(learner.enrollment_date);
+      const dateStr = enrollDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      
+      item.innerHTML = `
+        <div class="learner-info">
+          <h4>${learner.name || 'Unknown'}</h4>
+          <p>${learner.email || 'N/A'} • Enrolled: ${dateStr}</p>
+        </div>
+        <div class="learner-progress">
+          <div class="percent">${learner.progress || 0}%</div>
+          <button class="delete-btn" onclick="deleteLearner(this)">Remove</button>
+        </div>
+      `;
+      
+      item.dataset.learnerObject = JSON.stringify(learner);
+      return item;
+    }
+
+    function updateLearnerElement(element, learner) {
+      const enrollDate = new Date(learner.enrollment_date);
+      const dateStr = enrollDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      
+      element.querySelector('.learner-info h4').textContent = learner.name || 'Unknown';
+      element.querySelector('.learner-info p').textContent = `${learner.email || 'N/A'} • Enrolled: ${dateStr}`;
+      element.querySelector('.percent').textContent = `${learner.progress || 0}%`;
+      element.dataset.learnerObject = JSON.stringify(learner);
+    }
+
+    async function deleteLearner(button) {
+      const item = button.closest('.learner-item');
+      const learner = JSON.parse(item.dataset.learnerObject);
+      
+      if (confirm(`Remove ${learner.name} from the platform?`)) {
+        const result = await window.dataSdk.delete(learner);
+        if (result.isOk) {
+          item.style.opacity = '0.5';
+          button.textContent = 'Removing...';
+          button.disabled = true;
+        }
+      }
+    }
+
+    function updateQuickStats() {
+      document.getElementById('total-learners').textContent = learnerData.length;
+      document.getElementById('total-modules').textContent = modules.length;
+    }
+
+    function renderModules() {
+      const container = document.getElementById('modules-container');
+      container.innerHTML = modules.map((module, index) => `
+        <div class="module-card" onclick="showModuleDetail(${index})">
+          <h3>
+            <i data-lucide="${module.icon}" style="width: 20px; height: 20px;"></i>
+            ${module.title}
+          </h3>
+          <p>${module.description}</p>
+          <button class="btn-secondary" style="margin-top: 0.8rem; cursor: pointer;">
+            View Module <i data-lucide="arrow-right" style="width: 14px; height: 14px; margin-left: 0.3rem;"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function showModuleDetail(index) {
+      const module = modules[index];
+      const contentArea = document.querySelector('.content-area');
+      
+      contentArea.innerHTML = `
+        <div style="margin-bottom: 1rem;">
+          <button class="btn-secondary" onclick="showModules()">
+            <i data-lucide="arrow-left" style="width: 14px; height: 14px; margin-right: 0.3rem;"></i> Back to Modules
+          </button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.5rem;">
+          <i data-lucide="${module.icon}" style="width: 32px; height: 32px; color: #0ea5e9;"></i>
+          <h2 class="section-title" style="margin: 0;">${module.title}</h2>
+        </div>
+
+        ${module.content}
+      `;
+      
+      lucide.createIcons();
+      contentArea.scrollTop = 0;
+    }
+
+    function showModules() {
+      currentSection = 'modules';
+      switchSection('modules');
+      renderModules();
+      lucide.createIcons();
+    }
+
+    function switchSection(section) {
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+      
+      // Show selected section
+      const sectionId = section === 'modules' ? 'modules-section' : 
+                       section === 'enrollment' ? 'enrollment-section' :
+                       section === 'learners' ? 'learners-section' :
+                       section === 'resources' ? 'resources-section' : 'home-section';
+      
+      document.getElementById(sectionId).classList.remove('hidden');
+      
+      // Update active nav button
+      document.querySelectorAll('.nav-button').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`[data-section="${section}"]`).classList.add('active');
+      
+      currentSection = section;
+    }
+
+    // Event listeners for navigation
+    document.querySelectorAll('.nav-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const section = btn.dataset.section;
+        if (section === 'modules') {
+          showModules();
+        } else {
+          switchSection(section);
+        }
+      });
+    });
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', async () => {
+      await initializeElementSdk();
+      await initializeDataSdk();
+      renderModules();
+      updateQuickStats();
+      lucide.createIcons();
+    });
+
+    window.addEventListener('load', () => {
+      lucide.createIcons();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ef2c812536c2e70',t:'MTc3NjY3Mzc2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
